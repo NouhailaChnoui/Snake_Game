@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game - Jeu du Serpent</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="game-header">
+            <h1>🐍 Snake Game</h1>
+            <div class="game-info">
+                <div class="score-container">
+                    <span class="label">Score:</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="high-score-container">
+                    <span class="label">Meilleur:</span>
+                    <span id="high-score">0</span>
+                </div>
+                <div class="level-container">
+                    <span class="label">Niveau:</span>
+                    <span id="level">1</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Game Area -->
+        <div class="game-area">
+            <canvas id="gameCanvas" width="400" height="400"></canvas>
+            
+            <!-- Start Screen -->
+            <div id="startScreen" class="screen active">
+                <div class="screen-content">
+                    <h2>Snake Game</h2>
+                    <p>Mangez la nourriture 🍎 pour grandir!</p>
+                    <div class="controls-info">
+                        <h3>Contrôles:</h3>
+                        <div class="control-item">↑↓←→ : Déplacer le serpent</div>
+                        <div class="control-item">Espace : Pause/Reprendre</div>
+                        <div class="control-item">R : Redémarrer</div>
+                    </div>
+                    <button id="startBtn" class="btn btn-primary">Commencer le Jeu</button>
+                </div>
+            </div>
+
+            <!-- Pause Screen -->
+            <div id="pauseScreen" class="screen">
+                <div class="screen-content">
+                    <h2>⏸️ Jeu en Pause</h2>
+                    <p>Score actuel: <span id="pauseScore">0</span></p>
+                    <button id="resumeBtn" class="btn btn-primary">Reprendre</button>
+                    <button id="restartPauseBtn" class="btn btn-secondary">Redémarrer</button>
+                </div>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="gameOverScreen" class="screen">
+                <div class="screen-content">
+                    <h2>💀 Game Over</h2>
+                    <p>Score final: <span id="finalScore">0</span></p>
+                    <p>Niveau atteint: <span id="finalLevel">1</span></p>
+                    <p class="new-high-score" id="newHighScore">🎉 Nouveau record!</p>
+                    <button id="restartBtn" class="btn btn-primary">Rejouer</button>
+                    <button id="menuBtn" class="btn btn-secondary">Menu Principal</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-section">
+            <div class="mobile-controls">
+                <div class="d-pad">
+                    <button class="control-btn up" id="upBtn">↑</button>
+                    <div class="horizontal">
+                        <button class="control-btn left" id="leftBtn">←</button>
+                        <button class="control-btn right" id="rightBtn">→</button>
+                    </div>
+                    <button class="control-btn down" id="downBtn">↓</button>
+                </div>
+                <div class="action-buttons">
+                    <button class="action-btn pause" id="mobilePauseBtn">⏸️</button>
+                    <button class="action-btn restart" id="mobileRestartBtn">🔄</button>
+                </div>
+            </div>
+
+            <div class="game-stats">
+                <div class="stat">
+                    <span class="stat-label">Vitesse:</span>
+                    <span id="speed">100</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Longueur:</span>
+                    <span id="length">1</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Nourriture:</span>
+                    <span id="foodEaten">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="instructions">
+            <h3>Comment jouer:</h3>
+            <ul>
+                <li>Utilisez les flèches pour déplacer le serpent</li>
+                <li>Mangez la nourriture rouge 🍎 pour grandir</li>
+                <li>Évitez les murs et votre propre queue</li>
+                <li>La vitesse augmente à chaque niveau!</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
